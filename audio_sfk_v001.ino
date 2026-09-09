@@ -1,4 +1,5 @@
 // ESP32 Acoustic Transmitter (Shifted Frequencies)
+// used with lm386 amplifier 
 #include <Arduino.h>
 
 #define AUDIO_OUT_PIN 25     // GPIO 25
