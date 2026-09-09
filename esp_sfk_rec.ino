@@ -1,7 +1,8 @@
+//for esp32-c3 supermini 
 #include <Arduino.h>
 #include <driver/i2s_std.h>
 
-// --- Pin Definitions ---
+// --- Pin Definitions --- for imnp441
 #define I2S_WS_PIN   GPIO_NUM_5
 #define I2S_BCLK_PIN GPIO_NUM_4
 #define I2S_DIN_PIN  GPIO_NUM_6
