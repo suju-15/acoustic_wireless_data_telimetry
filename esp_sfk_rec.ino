@@ -1,11 +1,10 @@
-//for esp32-c3 supermini 
 #include <Arduino.h>
 #include <driver/i2s_std.h>
 
-// --- Pin Definitions --- for imnp441
-#define I2S_WS_PIN   GPIO_NUM_5
-#define I2S_BCLK_PIN GPIO_NUM_4
-#define I2S_DIN_PIN  GPIO_NUM_6
+// --- Pin Definitions (Custom Mapping) ---
+#define I2S_WS_PIN   GPIO_NUM_15  // Word Select (LRCK)
+#define I2S_BCLK_PIN GPIO_NUM_14  // Bit Clock (SCK / BCLK)
+#define I2S_DIN_PIN  GPIO_NUM_32  // Data In (SD from microphone)
 
 // --- Acoustic Modem Timing ---
 #define SAMPLE_RATE          22050
@@ -26,6 +25,7 @@
 #define PREAMBLE_MAG_THRESHOLD 0.015f
 #define SNR_THRESHOLD          2.0f
 
+
 // --- Global Static Buffers ---
 int32_t raw_i2s_buffer[SAMPLES_PER_HALF_BIT];
 float   chunk_buffer[SAMPLES_PER_HALF_BIT];
@@ -33,6 +33,14 @@ float   temp_half_1[SAMPLES_PER_HALF_BIT];
 float   temp_half_2[SAMPLES_PER_HALF_BIT];
 
 i2s_chan_handle_t rx_handle = NULL;
+
+// --- SNR instrumentation ---
+// Tracks the idle noise floor at the preamble frequency and prints S, N, SNR(dB)
+// so no external instrument is needed. Set PRINT_IDLE_NOISE 0 to silence the
+// periodic [noise] line once you have measured N.
+float         g_noise_floor   = 0.0f;
+unsigned long g_last_nf_print = 0;
+#define PRINT_IDLE_NOISE 0
 
 // --- Floating-Point Goertzel ---
 float getToneMagnitude(const float *samples, size_t num_samples, float target_freq) {
@@ -165,7 +173,7 @@ void setup() {
   delay(1000);
 
   Serial.println("\n=============================================");
-  Serial.println(" ESP32-C3 Frame-Synchronized Acoustic Receiver");
+  Serial.println(" ESP32 WROOM Frame-Synchronized Acoustic Receiver");
   Serial.println("=============================================");
 
   setupI2S();
@@ -177,7 +185,22 @@ void loop() {
   if (readAudioChunk(chunk_buffer)) {
     float target_mag = getToneMagnitude(chunk_buffer, SAMPLES_PER_HALF_BIT, PREAMBLE_TONE);
 
+    // --- SNR instrumentation: while idle, track the noise floor at this frequency ---
+    if (target_mag < PREAMBLE_MAG_THRESHOLD) {
+      if (g_noise_floor <= 0.0f) g_noise_floor = target_mag;
+      else                       g_noise_floor = 0.98f * g_noise_floor + 0.02f * target_mag;
+      if (PRINT_IDLE_NOISE && (millis() - g_last_nf_print > 2000)) {
+        g_last_nf_print = millis();
+        Serial.printf("[noise] N=%.5f\n", g_noise_floor);
+      }
+    }
+
     if (target_mag >= PREAMBLE_MAG_THRESHOLD) {
+      // --- SNR instrumentation: report signal, noise floor and SNR in dB ---
+      float n_floor = (g_noise_floor > 1e-6f) ? g_noise_floor : 1e-6f;
+      float snr_db  = 20.0f * log10f(target_mag / n_floor);
+      Serial.printf("[SNR] S=%.5f N=%.5f SNR=%.1f dB\n", target_mag, n_floor, snr_db);
+
       float noise_left  = getToneMagnitude(chunk_buffer, SAMPLES_PER_HALF_BIT, 1800);
       float noise_right = getToneMagnitude(chunk_buffer, SAMPLES_PER_HALF_BIT, 2400);
       float bg_noise    = ((noise_left + noise_right) / 2.0f) + 1e-6f;

@@ -11,7 +11,7 @@ Built for the IEEE IGNITE project, Dept. of ECE, JNN College of Engineering.
 | File | Description |
 | :--- | :--- |
 | `audio_sfk_v001.ino` | Transmitter firmware — ESP32 |
-| `esp_sfk_rec.ino` | Receiver firmware — ESP32-C3 SuperMini + INMP441 |
+| `esp_sfk_rec.ino` | Receiver firmware — ESP32-WROOM + INMP441 |
 | `PINOUT.md` | Full pinout, wiring diagram and assembly notes |
 | `README.md` | This document |
 
@@ -70,7 +70,7 @@ Built for the IEEE IGNITE project, Dept. of ECE, JNN College of Engineering.
 - 5 V supply
 
 **Receiver**
-- ESP32-C3 SuperMini
+- ESP32-WROOM
 - INMP441 I2S MEMS microphone (**3.3 V only**)
 
 ---
@@ -80,20 +80,20 @@ Built for the IEEE IGNITE project, Dept. of ECE, JNN College of Engineering.
 | Board | Signal | GPIO |
 | :--- | :--- | :--- |
 | Transmitter (ESP32) | Audio out → LM386 input | **25** |
-| Receiver (ESP32-C3) | I2S WS (word select) | **5** |
-| Receiver (ESP32-C3) | I2S BCLK (bit clock) | **4** |
-| Receiver (ESP32-C3) | I2S DIN (from INMP441 `SD`) | **6** |
+| Receiver (ESP32-WROOM) | I2S WS (word select) | **15** |
+| Receiver (ESP32-WROOM) | I2S BCLK (bit clock) | **14** |
+| Receiver (ESP32-WROOM) | I2S DIN (from INMP441 `SD`) | **32** |
 
 Full wiring, module pinout and assembly notes: see **[PINOUT.md](./PINOUT.md)**.
 
-> The receiver firmware is written for the **ESP32-C3 SuperMini**. If you use an ESP32-WROOM as the receiver instead, change the three `I2S_*_PIN` defines at the top of `esp_sfk_rec.ino` to match your wiring.
+> The receiver firmware is written for the **ESP32-WROOM** (I2S WS = 15, BCLK = 14, DIN = 32). If you build the receiver on an ESP32-C3 SuperMini instead, change the three `I2S_*_PIN` defines at the top of `esp_sfk_rec.ino` to 5 / 4 / 6.
 
 ---
 
 ## Getting started
 
 1. **Wire the transmitter** — GPIO 25 → coupling capacitor → LM386 input; LM386 → speaker; 5 V and GND common.
-2. **Wire the receiver** — INMP441 `WS`/`SCK`/`SD` → GPIO 5/4/6; `L/R` → GND; `VDD` → 3V3; `GND` → GND.
+2. **Wire the receiver** — INMP441 `WS`/`SCK`/`SD` → GPIO 15/14/32; `L/R` → GND; `VDD` → 3V3; `GND` → GND.
 3. **Flash** `audio_sfk_v001.ino` to the transmitter and `esp_sfk_rec.ino` to the receiver (Arduino IDE or PlatformIO).
 4. **Open both serial monitors** at **115200 baud**.
 5. **Type a message** on the transmitter's serial monitor and press Enter.

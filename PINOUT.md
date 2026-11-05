@@ -11,11 +11,11 @@ All pin numbers below match the firmware in this repository (`audio_sfk_v001.ino
 ```
         TRANSMITTER NODE                              RECEIVER NODE
  ┌──────────────────────┐                    ┌──────────────────────────────┐
- │      ESP32           │                    │        ESP32-C3 SuperMini    │
+ │      ESP32           │                    │        ESP32-WROOM           │
  │                      │                    │                              │
- │  GPIO 25 ────────────┼──┐                 │  GPIO 5  ◄──── WS  ──┐       │
- │                      │  │                 │  GPIO 4  ◄──── SCK ──┤       │
- │  5V ─────────────────┼──┤                 │  GPIO 6  ◄──── SD   ─┤       │
+ │  GPIO 25 ────────────┼──┐                 │  GPIO 15 ◄──── WS  ──┐       │
+ │                      │  │                 │  GPIO 14 ◄──── SCK ──┤       │
+ │  5V ─────────────────┼──┤                 │  GPIO 32 ◄──── SD   ─┤       │
  │  GND ────────────────┼──┤                 │  3V3 ────────── VDD ─┤       │
  │                      │  │                 │  GND ────────── GND ─┤       │
  └──────────────────────┘  │                 └──────────────────────┼───────┘
@@ -46,13 +46,13 @@ All pin numbers below match the firmware in this repository (`audio_sfk_v001.ino
 
 ---
 
-## 3. Receiver node — ESP32-C3 SuperMini + INMP441
+## 3. Receiver node — ESP32-WROOM + INMP441
 
-| ESP32-C3 pin | INMP441 pin | Signal | Direction | Notes |
+| ESP32-WROOM pin | INMP441 pin | Signal | Direction | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **GPIO 5** | `WS` | I2S word select (LRCK) | C3 → mic | Frame sync at the 22,050 Hz sample rate. |
-| **GPIO 4** | `SCK` / `BCLK` | I2S bit clock | C3 → mic | 22,050 × 32 × 2 ≈ 1.41 MHz. |
-| **GPIO 6** | `SD` | I2S serial data | mic → C3 | 24-bit MSB-aligned sample stream. |
+| **GPIO 15** | `WS` | I2S word select (LRCK) | ESP32 → mic | Frame sync at the 22,050 Hz sample rate. |
+| **GPIO 14** | `SCK` / `BCLK` | I2S bit clock | ESP32 → mic | 22,050 × 32 × 2 ≈ 1.41 MHz. |
+| **GPIO 32** | `SD` | I2S serial data | mic → ESP32 | 24-bit MSB-aligned sample stream. |
 | **GND** | `L/R` | Channel select | — | Tie to **GND** to select the **left** channel (matches `I2S_STD_SLOT_LEFT` in the firmware). |
 | **3V3** | `VDD` | Power | — | **3.3 V only — never 5 V.** Fit a 100 nF decoupling capacitor across `VDD`–`GND`. |
 | **GND** | `GND` | Ground | — | Common ground. |
@@ -81,9 +81,9 @@ All pin numbers below match the firmware in this repository (`audio_sfk_v001.ino
 - [ ] USB connected for power and serial
 
 **Receiver**
-- [ ] `WS` → GPIO 5
-- [ ] `SCK` → GPIO 4
-- [ ] `SD` → GPIO 6
+- [ ] `WS` → GPIO 15
+- [ ] `SCK` → GPIO 14
+- [ ] `SD` → GPIO 32
 - [ ] `L/R` → GND (left channel)
 - [ ] `VDD` → 3V3, `GND` → GND
 - [ ] 100 nF across `VDD`–`GND`
@@ -97,13 +97,13 @@ All pin numbers below match the firmware in this repository (`audio_sfk_v001.ino
 2. **Keep I2S traces short.** `WS`, `SCK` and `SD` should stay under ~10 cm and be routed together, to avoid clock/data skew.
 3. **Separate the amplifier from the microphone.** Acoustic and magnetic feedback from the speaker into the mic degrades the link; keep the driver chain physically away from the receiver.
 4. **Grounding.** The transmitter and receiver are separate nodes on separate supplies — do not connect their grounds together, or you no longer have a wireless link.
-5. **Using an ESP32-WROOM as the receiver.** Change the three defines at the top of `esp_sfk_rec.ino`:
+5. **Using an ESP32-C3 SuperMini as the receiver instead.** Change the three defines at the top of `esp_sfk_rec.ino`:
    ```cpp
-   #define I2S_WS_PIN   GPIO_NUM_15
-   #define I2S_BCLK_PIN GPIO_NUM_14
-   #define I2S_DIN_PIN  GPIO_NUM_32
+   #define I2S_WS_PIN   GPIO_NUM_5
+   #define I2S_BCLK_PIN GPIO_NUM_4
+   #define I2S_DIN_PIN  GPIO_NUM_6
    ```
-   (these are the pins used on the ESP32-WROOM receiver build).
+   (5 / 4 / 6 are the pins used on the ESP32-C3 SuperMini build).
 
 ---
 
