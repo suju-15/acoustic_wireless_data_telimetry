@@ -1,0 +1,117 @@
+ACOUSTIC WIRELESS TELEMETRY - CUSTOM PERMISSIVE LICENCE
+Version 1.0
+Copyright (c) 2026 Sujay M S
+
+Project: Software Defined Acoustic Modem for Near-Field Wireless Data Telemetry
+Repository: https://github.com/suju-15/acoustic_wireless_data_telimetry
+
+
+1. ORIGIN OF THIS WORK
+
+This project was designed and built for the IEEE ComSoc IGNITE Internship
+Programme 2026 Project Exhibition, held at Jawaharlal Nehru New College of
+Engineering, Shivamogga, Karnataka, India.
+
+The Institute of Electrical and Electronics Engineers (IEEE), the IEEE
+Communications Society, its Bangalore Chapter, the JNNCE IEEE ComSoc Student
+Chapter, and Jawaharlal Nehru New College of Engineering are named here only to
+describe the origin of the work. They are not parties to this licence, they do
+not endorse it, and they make no representation or warranty of any kind
+regarding this software. Any rights in the names and marks of those
+organisations remain with them.
+
+
+2. PERMISSION
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and its associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the conditions below.
+
+This permission applies to any purpose, commercial or non-commercial.
+
+
+3. CONDITIONS
+
+The above copyright notice, this permission notice, and the disclaimers in
+Sections 4 to 7 must be included in all copies or substantial portions of the
+Software.
+
+If you modify the Software and distribute it, you are not required to publish
+your changes, but you may not represent modified versions as the original work
+of the author, and you may not remove or alter this notice.
+
+
+4. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+The author does not warrant that the Software will function without error or
+interruption, that defects will be corrected, or that the Software is free of
+vulnerabilities.
+
+
+5. NO GUARANTEE OF RESULTS
+
+All performance figures published with this project - including but not limited
+to range, message error rate, signal-to-noise ratio, data rate, and decoding
+accuracy - were measured by the author on specific hardware, in a specific
+environment, under the specific test conditions described in the project
+documentation.
+
+These figures are reported as observations of one set of tests. They are not a
+specification, a promise, or a guarantee.
+
+Results obtained by any other person will differ. Factors including but not
+limited to component tolerances, microphone and speaker characteristics,
+amplifier gain, power supply quality, firmware toolchain version, room
+acoustics, ambient noise, and assembly quality will affect performance. The
+author makes no representation that you will obtain the same or similar results,
+and accepts no responsibility if you do not.
+
+
+6. LIMITATION OF LIABILITY
+
+IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES, LOSS, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+This includes, without limitation, direct, indirect, incidental, special,
+exemplary, or consequential damages, and loss of data, loss of profit, loss of
+revenue, property damage, personal injury, or business interruption, even if the
+author has been advised of the possibility of such damages.
+
+You use this Software entirely at your own risk, and you are solely responsible
+for any outcome of that use.
+
+
+7. NOT FOR SAFETY-CRITICAL USE
+
+This Software is an educational and research prototype. It has not been
+certified, tested, or validated to any functional safety standard, and it is not
+designed or intended for use in any application where its failure could cause
+death, personal injury, or severe property or environmental damage.
+
+Such applications include, without limitation, medical devices, life support
+systems, automotive safety or control systems, aviation, rail signalling,
+industrial process control, and nuclear facilities.
+
+Do not use this Software in place of a certified, licensed communication system
+where human safety or regulatory compliance depends on it.
+
+
+8. ACCEPTANCE
+
+By copying, modifying, compiling, flashing, or otherwise using this Software,
+you accept this licence in full. If you do not accept it, do not use the
+Software.
+
+---
+
+Author: Sujay M S
+Contact: sujay150a@gmail.com
